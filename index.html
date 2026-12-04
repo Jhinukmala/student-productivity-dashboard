@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple student productivity dashboard for tasks, notes and daily goals.">
+  <title>StudyFlow — Student Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">S</span> StudyFlow</a>
+    <p class="side-label">WORKSPACE</p>
+    <nav class="nav">
+      <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav-link" href="#tasks"><span>✓</span> My Tasks</a>
+      <a class="nav-link" href="#notes"><span>▤</span> Study Notes</a>
+      <a class="nav-link" href="#goals"><span>◎</span> Daily Goals</a>
+    </nav>
+    <div class="sidebar-tip">
+      <span class="tip-icon">✦</span>
+      <strong>Small steps count.</strong>
+      <p>Focus on making a little progress every day.</p>
+    </div>
+    <div class="sidebar-bottom">YOUR PERSONAL STUDY SPACE</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <div><p class="eyebrow" id="todayLabel">YOUR STUDY SPACE</p><h1>Good day, student <span>✦</span></h1></div>
+      <div class="date-chip" id="dateChip">Today</div>
+    </header>
+
+    <section class="welcome-strip">
+      <div><p class="eyebrow light">A FRESH START</p><h2>Make today a productive one.</h2><p>Plan your work, keep your notes close, and celebrate your progress.</p></div>
+      <div class="welcome-art" aria-hidden="true">✎</div>
+    </section>
+
+    <section id="overview" class="stats-grid" aria-label="Productivity statistics">
+      <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon purple">▦</span></div><strong id="totalCount">0</strong><small>Tasks in your list</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><strong id="completedCount">0</strong><small>Tasks finished</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Pending</span><span class="stat-icon orange">◷</span></div><strong id="pendingCount">0</strong><small>Still to do</small></article>
+      <article class="stat-card progress-stat"><div class="stat-top"><span>Overall progress</span><span class="stat-icon blue">↗</span></div><strong id="progressCount">0%</strong><div class="progress-track"><div id="progressBar" class="progress-fill"></div></div></article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel tasks-panel" id="tasks">
+        <div class="panel-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>My tasks</h2></div><button class="button primary" id="addTaskBtn">＋ Add task</button></div>
+        <div class="task-tools">
+          <label class="search-box"><span>⌕</span><input id="taskSearch" type="search" placeholder="Search tasks..." aria-label="Search tasks"></label>
+          <select id="taskFilter" aria-label="Filter tasks"><option value="all">All tasks</option><option value="pending">Pending</option><option value="completed">Completed</option><option value="overdue">Overdue</option></select>
+        </div>
+        <div id="taskList" class="task-list"><div class="empty-state">No tasks yet. Add your first task to get started!</div></div>
+      </section>
+
+      <section class="panel goals-panel" id="goals">
+        <div class="panel-heading"><div><p class="eyebrow">ONE DAY AT A TIME</p><h2>Daily goals</h2></div><span class="goal-spark">✦</span></div>
+        <p class="muted small">Tick off your goals as you complete them.</p>
+        <form id="goalForm" class="inline-form"><input id="goalInput" maxlength="100" placeholder="Add a daily goal..." required><button class="button dark" aria-label="Add goal">＋</button></form>
+        <div id="goalList" class="goal-list"><p class="empty-mini">Your daily goals will appear here.</p></div>
+        <div class="goal-summary"><span>Goals completed today</span><strong id="goalProgress">0 / 0</strong></div>
+      </section>
+
+      <section class="panel notes-panel" id="notes">
+        <div class="panel-heading"><div><p class="eyebrow">SAVE YOUR THOUGHTS</p><h2>Quick study notes</h2></div><span class="note-icon">✎</span></div>
+        <form id="noteForm"><label for="noteTitle">Note title</label><input id="noteTitle" maxlength="80" placeholder="e.g. Operating Systems — Unit 1" required><label for="noteBody">Your notes</label><textarea id="noteBody" rows="4" maxlength="2000" placeholder="Write a quick reminder or study note..." required></textarea><button class="button primary" type="submit">Save note ↗</button></form>
+        <div id="noteList" class="note-list"><p class="empty-mini">Your saved notes will appear here.</p></div>
+      </section>
+    </div>
+    <footer>Made for focused study sessions <span>✦</span> Your data is saved in this browser.</footer>
+  </main>
+
+  <dialog id="taskDialog" class="task-dialog">
+    <form id="taskForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">TASK DETAILS</p><h2 id="dialogTitle">Add a task</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="taskId">
+      <label for="taskTitle">Task name *</label><input id="taskTitle" maxlength="120" placeholder="What do you need to do?" required>
+      <label for="taskSubject">Subject / category</label><input id="taskSubject" maxlength="60" placeholder="e.g. Mathematics">
+      <div class="two-fields"><div><label for="taskDue">Deadline</label><input id="taskDue" type="date"></div><div><label for="taskPriority">Priority</label><select id="taskPriority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></div></div>
+      <label for="taskDescription">Details (optional)</label><textarea id="taskDescription" rows="3" maxlength="500" placeholder="Add a little more detail..."></textarea>
+      <p id="taskFormMessage" class="form-message" role="status"></p>
+      <div class="dialog-actions"><button type="button" class="button outline" id="cancelDialog">Cancel</button><button type="submit" class="button primary">Save task</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
